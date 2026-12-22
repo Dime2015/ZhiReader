@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>知读 ZhiReader · iOS → iPadOS 设计画板</title>
+  <link rel="stylesheet" href="canvas.css">
+</head>
+<body data-appearance="light" data-reader-theme="white">
+  <header class="figma-toolbar">
+    <div class="tb-group tb-brand">
+      <div class="tb-logo" aria-hidden="true">知</div>
+      <div class="tb-titles">
+        <strong>知读 ZhiReader · 设计画板</strong>
+        <span class="tb-badge">iPad mini (A20 Pro) · 1158×756 pt</span>
+      </div>
+    </div>
+
+    <div class="tb-group tb-controls" role="toolbar" aria-label="画布与主题控制">
+      <div class="tb-seg" role="group" aria-label="外观模式">
+        <button type="button" class="tb-seg-btn is-active" data-set-appearance="light">浅色 Light</button>
+        <button type="button" class="tb-seg-btn" data-set-appearance="dark">深色 深灰</button>
+      </div>
+
+      <div class="tb-divider"></div>
+
+      <div class="tb-seg" id="readerThemeControls" role="group" aria-label="阅读器背景">
+        <button type="button" class="tb-seg-btn is-active" data-set-reader-theme="white" data-mode="light">
+          <i class="swatch-dot" style="background:#FFFFFF;border-color:#D6D6D6"></i>白
+        </button>
+        <button type="button" class="tb-seg-btn" data-set-reader-theme="sepia" data-mode="light">
+          <i class="swatch-dot" style="background:#F4ECDD;border-color:#DDD0BA"></i>米
+        </button>
+        <button type="button" class="tb-seg-btn" data-set-reader-theme="black" data-mode="dark">
+          <i class="swatch-dot" style="background:#111317;border-color:#3A3F47"></i>黑
+        </button>
+        <button type="button" class="tb-seg-btn" data-set-reader-theme="gray" data-mode="dark">
+          <i class="swatch-dot" style="background:#3A3A3C;border-color:#545457"></i>灰
+        </button>
+      </div>
+
+      <div class="tb-divider"></div>
+
+      <button type="button" class="tb-btn" id="toggleRedlines" title="快捷键 R">
+        <span class="tb-icon-inline">⌗</span>尺寸标注
+      </button>
+    </div>
+
+    <div class="tb-group tb-right">
+      <div class="tb-zoom-bar">
+        <button type="button" class="tb-icon-btn" id="zoomOut" title="缩小 (-)">−</button>
+        <button type="button" class="tb-zoom-readout" id="zoomReset" title="设为 100% (1)">100%</button>
+        <button type="button" class="tb-icon-btn" id="zoomIn" title="放大 (+)">+</button>
+        <button type="button" class="tb-btn" id="zoomFit" title="适配全画布 (0)">适配画布</button>
+      </div>
+      <div class="tb-divider"></div>
+      <button type="button" class="tb-btn is-active" id="toggleLeft">画板目录</button>
+      <button type="button" class="tb-btn is-active" id="toggleRight">设计规范</button>
+    </div>
+  </header>
+
+  <div class="figma-workspace">
+    <aside class="panel panel-left" id="leftPanel" aria-label="画板导航">
+      <div class="panel-head">
+        <span>画板目录</span>
+        <span class="panel-count" id="artboardCount">0</span>
+      </div>
+      <div class="nav-scroll" id="artboardNav"></div>
+      <div class="panel-foot">
+        <span>拖拽空白平移 · ⌘/Ctrl+滚轮缩放 · 0 适配 · R 标注</span>
+      </div>
+    </aside>
+
+    <main class="canvas-viewport" id="canvasViewport" aria-label="无限画布">
+      <div class="canvas-world" id="canvasWorld">
+        <!-- Populated by canvas.js -->
+      </div>
+      <div class="canvas-hud">
+        <span id="hudHint">点击画板标题选中 · 双击画板自动聚焦</span>
+      </div>
+    </main>
+
+    <aside class="panel panel-right" id="rightPanel" aria-label="设计规范检查器">
+      <div class="panel-head">
+        <span>设计规范</span>
+        <span class="panel-count" id="inspectorBadge">iPad mini</span>
+      </div>
+      <div class="inspector-scroll" id="inspectorBody"></div>
+    </aside>
+  </div>
+
+  <script src="screens-ios.js"></script>
+  <script src="screens-ipad.js"></script>
+  <script src="canvas.js"></script>
+</body>
+</html>
